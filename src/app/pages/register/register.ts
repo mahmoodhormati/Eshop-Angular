@@ -1,14 +1,15 @@
 import { Component } from '@angular/core';
 import { RegisterDTO } from '../../dtos/account/register.dto';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AccountService } from '../../services/account-service';
 import { ToastrService } from 'ngx-toastr';
 import { Router } from '@angular/router';
+import { ValidationMessage } from "../../components/validation-message/validation-message";
 
 
 @Component({
   selector: 'app-register',
-  imports: [FormsModule],
+  imports: [ReactiveFormsModule, ValidationMessage],
   templateUrl: './register.html',
   styleUrl: './register.scss',
 })
@@ -21,6 +22,14 @@ export class Register {
     password: ''
   };
 
+  registerForm=new FormGroup({
+    firstName:new FormControl(this.model.firstName,[Validators.required,Validators.minLength(3),Validators.maxLength(30)]),
+    lastName:new FormControl(this.model.lastName,[Validators.required]),
+    username:new FormControl(this.model.username,[Validators.required]),
+    email:new FormControl(this.model.email,[Validators.required]),
+    password:new FormControl(this.model.password,[Validators.required,Validators.minLength(6)]),
+  })
+
   constructor(
     private accountService: AccountService
     , private toastrService: ToastrService
@@ -29,7 +38,7 @@ export class Register {
   }
 
   OnregisterUser() {
-    console.log(this.model);
+  
 
     this.accountService.register(this.model).subscribe({
       next: res => {
