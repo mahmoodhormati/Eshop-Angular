@@ -1,0 +1,11 @@
+@if (control?.invalid && control?.touched) {
+<div class="p-0 m-0">
+  @if(control?.errors?.['required']){
+  <span class="text-danger">*</span>
+  } @if(control?.errors?.['minlength']){
+  <span class="text-danger">حداقل کارکتر مورد نیاز رعایت نشده است</span>
+  } @if(control?.errors?.['maxlength']){
+  <span class="text-danger">حداکثر کارکتر مورد نیاز رعایت نشده است</span>
+  }
+</div>
+}

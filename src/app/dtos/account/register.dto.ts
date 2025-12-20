@@ -1,3 +1,5 @@
+import { ApiResponse } from "../common/ApiResponse";
+
 export interface RegisterDTO{
     email:string,
     password:string,
@@ -6,7 +8,8 @@ export interface RegisterDTO{
     username:string
 
 }
-export interface RegisterResponseDTO{
+export interface RegisterResponseDTO extends ApiResponse<RegisterDTO>{
  
+
 
 }

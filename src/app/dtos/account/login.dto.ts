@@ -1,4 +1,14 @@
+import { ApiResponse } from "../common/ApiResponse"
+
 export interface LogingDTO{
-    email:string,
+    username:string,
     password:string
+}
+interface Tokenmodel{
+    token:string,
+    refresh:string
+}
+
+export interface LoginResponseDto extends ApiResponse<Tokenmodel>{
+
 }
